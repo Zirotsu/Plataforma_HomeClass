@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Home Class Academy - Plataforma de Evaluación (MVP)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- LOGIN -->
+    <div id="login-view" class="login-layout">
+      <!-- Columna izquierda: logo grande a la altura del card -->
+      <div class="login-left">
+        <div class="login-left-inner">
+          <img
+            src="https://static.wixstatic.com/media/197b2c_e6bed16ca04c4c3f995bb1d6bfb972cd~mv2.png/v1/crop/x_102%2Cy_102%2Cw_297%2Ch_297/fill/w_600%2Ch_600%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/HOMECLASS%20ACADEMY%20%281%29.png"
+            alt="Home Class Academy"
+            class="login-logo-large"
+          />
+        </div>
+      </div>
+
+      <!-- Columna derecha: formulario dentro del card -->
+      <div class="login-right card">
+        <div class="brand">
+          <div class="brand-logo">
+            <img
+              src="https://static.wixstatic.com/media/197b2c_e6bed16ca04c4c3f995bb1d6bfb972cd~mv2.png/v1/crop/x_102%2Cy_102%2Cw_297%2Ch_297/fill/w_92%2Ch_92%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/HOMECLASS%20ACADEMY%20%281%29.png"
+              alt="Home Class Academy"
+              class="logo-img"
+            />
+          </div>
+          <div>
+            <div class="brand-text-title">HOME CLASS ACADEMY</div>
+            <div class="brand-text-sub">Plataforma de evaluación · MVP</div>
+          </div>
+        </div>
+
+        <div class="tag-pill">
+          <div class="tag-dot"></div>
+          Acceso estudiantes · Versión Demo
+        </div>
+
+        <div class="login-title">Ingresa a tu portal</div>
+        <div class="login-subtitle">
+          Evaluaciones interactivas para practicar Listening, Reading, Writing y Speaking.
+        </div>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label class="form-label" for="login-email">Correo electrónico</label>
+            <input
+              class="form-input"
+              type="email"
+              id="login-email"
+              placeholder="tu.correo@homeclassacademy.com"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-password">Contraseña</label>
+            <input
+              class="form-input"
+              type="password"
+              id="login-password"
+              placeholder="••••••••"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary">
+            Entrar a mi plataforma
+          </button>
+        </form>
+
+        <div class="helper-text">
+          Esta es una versión MVP con un nivel, una unidad y una evaluación de Listening A1.
+          <br />
+          Los datos se simulan solo para demostración.
+        </div>
+      </div>
+    </div>
+
+    <!-- PORTAL -->
+    <div id="app-view" class="card">
+      <div class="portal-wrapper">
+        <!-- HEADER -->
+        <div class="portal-header">
+          <div class="portal-brand">
+            <div class="portal-logo">
+              <img
+                src="https://static.wixstatic.com/media/197b2c_e6bed16ca04c4c3f995bb1d6bfb972cd~mv2.png/v1/crop/x_102%2Cy_102%2Cw_297%2Ch_297/fill/w_92%2Ch_92%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/HOMECLASS%20ACADEMY%20%281%29.png"
+                alt="Home Class Academy"
+                class="logo-img"
+              />
+            </div>
+            <div class="portal-title-block">
+              <div class="portal-title">Home Class Academy · Evaluaciones</div>
+              <div class="portal-subtitle">
+                Listening A1 · Unidad 1 · Evaluación interactiva
+              </div>
+            </div>
+          </div>
+
+          <div class="portal-user">
+            <div class="user-avatar" id="user-avatar"></div>
+            <div class="user-info">
+              <span class="user-name" id="user-name">Estudiante</span>
+              <span class="user-level">MVP · Nivel A1</span>
+            </div>
+            <button class="btn-ghost" id="logout-btn">Salir</button>
+          </div>
+        </div>
+
+        <!-- MAIN -->
+        <div class="portal-main">
+          <!-- SIDEBAR -->
+          <aside class="sidebar">
+            <div class="sidebar-title">Ruta de aprendizaje</div>
+            <div class="sidebar-sub">Niveles alineados A1–C2 (MVP: A1 Unidad 1)</div>
+
+            <div class="levels-list">
+              <div class="level-item active" data-level="A1">
+                <div class="level-left">
+                  <span class="level-code">A1 · Básico</span>
+                  <span class="level-label">Unidad 1 · My First Listening</span>
+                </div>
+                <span class="level-pill">En curso</span>
+              </div>
+
+              <div class="level-item locked">
+                <div class="level-left">
+                  <span class="level-code">A2</span>
+                  <span class="level-label">Bloqueado · Completa A1</span>
+                </div>
+                <span class="level-pill locked">Bloqueado</span>
+              </div>
+
+              <div class="level-item locked">
+                <div class="level-left">
+                  <span class="level-code">B1</span>
+                  <span class="level-label">Intermedio</span>
+                </div>
+                <span class="level-pill locked">Próximamente</span>
+              </div>
+
+              <div class="level-item locked">
+                <div class="level-left">
+                  <span class="level-code">B2</span>
+                  <span class="level-label">Intermedio Alto</span>
+                </div>
+                <span class="level-pill locked">Próximamente</span>
+              </div>
+
+              <div class="level-item locked">
+                <div class="level-left">
+                  <span class="level-code">C1–C2</span>
+                  <span class="level-label">Avanzado</span>
+                </div>
+                <span class="level-pill locked">Próximamente</span>
+              </div>
+            </div>
+
+            <div class="unit-box">
+              <div class="unit-title">A1 · Unidad 1</div>
+              <div class="unit-meta">Lección 1 · Listening básico</div>
+              <div class="unit-badge">
+                1 evaluación incluida · Tiempo aprox. 5–7 min
+              </div>
+            </div>
+
+            <div class="sidebar-footer">
+              Los siguientes niveles se desbloquean al completar la evaluación de A1
+              con el puntaje mínimo definido por la academia.
+            </div>
+          </aside>
+
+          <!-- MAIN CONTENT AREA -->
+          <main class="main-content">
+            <!-- TOP ROW -->
+            <div class="main-top">
+              <!-- PROGRESS -->
+              <section class="progress-card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">Progreso Listening A1</div>
+                    <div class="card-subtitle" id="progress-subtitle">
+                      0 de 1 evaluaciones completadas
+                    </div>
+                  </div>
+                  <span class="pill-outline">MVP evaluaciones · Demo</span>
+                </div>
+
+                <div class="progress-wrapper">
+                  <div class="progress-center">
+                    <svg class="progress-ring" viewBox="0 0 120 120">
+                      <circle
+                        cx="60"
+                        cy="60"
+                        r="48"
+                        stroke="#edf2f7"
+                        stroke-width="10"
+                        fill="none"
+                      ></circle>
+                      <circle
+                        id="progress-ring"
+                        cx="60"
+                        cy="60"
+                        r="48"
+                        stroke="url(#progressGradient)"
+                        stroke-width="10"
+                        fill="none"
+                        stroke-linecap="round"
+                        stroke-dasharray="301.59"
+                        stroke-dashoffset="301.59"
+                      ></circle>
+                      <defs>
+                        <linearGradient id="progressGradient" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#ff6b35"></stop>
+                          <stop offset="100%" stop-color="#ff4fa3"></stop>
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                    <div class="progress-value" id="progress-percent">0%</div>
+                  </div>
+                  <div>
+                    <div class="progress-label">Ruta de nivel A1</div>
+                    <div class="progress-detail" id="progress-detail">
+                      Comienza completando la evaluación de Listening de la Unidad 1.
+                    </div>
+                    <div class="badges-row mt-4">
+                      <span class="badge badge-muted" id="badge-first-eval">
+                        🎧 Completa tu primera evaluación
+                      </span>
+                      <span class="badge badge-muted" id="badge-a1">
+                        🏅 Certifica nivel A1 (demo)
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- SKILLS -->
+              <section class="skills-card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">Habilidades a trabajar</div>
+                    <div class="card-subtitle">
+                      MVP: Listening activo · Otras habilidades en diseño
+                    </div>
+                  </div>
+                </div>
+
+                <div class="skills-grid">
+                  <div class="skill-card active" data-skill="listening">
+                    <span class="skill-label">Habilidad activa</span>
+                    <span class="skill-name">Listening</span>
+                    <span class="skill-tag">A1 · Comprensión auditiva</span>
+                  </div>
+
+                  <div class="skill-card locked" data-skill="reading">
+                    <span class="skill-label">Próximamente</span>
+                    <span class="skill-name">Reading</span>
+                    <span class="skill-tag locked">Diseño en desarrollo</span>
+                  </div>
+
+                  <div class="skill-card locked" data-skill="writing">
+                    <span class="skill-label">Próximamente</span>
+                    <span class="skill-name">Writing</span>
+                    <span class="skill-tag locked">Diseño en desarrollo</span>
+                  </div>
+
+                  <div class="skill-card locked" data-skill="speaking">
+                    <span class="skill-label">Próximamente</span>
+                    <span class="skill-name">Speaking</span>
+                    <span class="skill-tag locked">Evaluación voz (a investigar)</span>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <!-- CONTENT: SUPPORT + EVAL -->
+            <section class="content-card">
+              <div class="content-header">
+                <div>
+                  <div class="card-title">
+                    A1 · Unidad 1 · Lección 1 · My First Listening
+                  </div>
+                  <div class="card-subtitle">
+                    Contenido de apoyo + evaluación integrada en la plataforma
+                  </div>
+                </div>
+                <span class="pill">1 evaluación · 3 preguntas</span>
+              </div>
+
+              <div class="content-body">
+                <!-- CONTENIDO DE APOYO -->
+                <div class="support-block">
+                  <div class="support-title">Contenido de apoyo (no original)</div>
+                  <div class="support-text">
+                    En esta lección practicarás un diálogo simple en inglés sobre
+                    presentaciones y saludos básicos. Te recomendamos:
+                    <ul>
+                      <li>Escuchar el audio completo una vez sin leer.</li>
+                      <li>Volver a escucharlo activando la transcripción.</li>
+                      <li>Identificar palabras clave: <b>name, from, happy, meet</b>.</li>
+                    </ul>
+                  </div>
+
+                  <div class="audio-box">
+                    <div class="tiny">
+                      Audio de práctica (ejemplo de uso en MVP, reemplazable por
+                      material real de la academia).
+                    </div>
+                    <audio controls>
+                      <!-- Reemplaza src por un audio real de la academia si quieres mostrarlo en demo -->
+                      <source src="" type="audio/mpeg" />
+                      Tu navegador no soporta la reproducción de audio.
+                    </audio>
+
+                    <div
+                      class="transcription-toggle"
+                      id="transcription-toggle"
+                    >
+                      <span>👁 Mostrar / ocultar transcripción</span>
+                    </div>
+
+                    <div class="transcription-box" id="transcription-box">
+                      <b>Transcripción de ejemplo (demo):</b>
+                      <br />
+                      — Hello! My name is Anna. What is your name?
+                      <br />
+                      — Hi Anna, my name is Tom. Nice to meet you!
+                      <br />
+                      — Nice to meet you too, Tom. Where are you from?
+                      <br />
+                      — I am from Chile. And you?
+                      <br />
+                      — I am from Australia. I am happy to practice English with
+                      you.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- EVALUACIÓN -->
+                <div class="evaluation-block">
+                  <div class="eval-title">Evaluación Listening A1 · Unidad 1</div>
+                  <div class="tiny">
+                    Responde las siguientes preguntas según el audio. En el MVP las
+                    respuestas se corrigen automáticamente en esta misma pantalla.
+                  </div>
+
+                  <form id="eval-form">
+                    <div class="question mt-6">
+                      <div class="question-text">
+                        1. ¿Cuál es el nombre de la primera persona que habla?
+                      </div>
+                      <div class="options">
+                        <label class="option-label">
+                          <input type="radio" name="q1" value="a" />
+                          John
+                        </label>
+                        <label class="option-label">
+                          <input type="radio" name="q1" value="b" data-correct="true" />
+                          Anna
+                        </label>
+                        <label class="option-label">
+                          <input type="radio" name="q1" value="c" />
+                          Tom
+                        </label>
+                      </div>
+                    </div>
+
+                    <div class="question">
+                      <div class="question-text">
+                        2. ¿De dónde es Tom?
+                      </div>
+                      <div class="options">
+                        <label class="option-label">
+                          <input type="radio" name="q2" value="a" />
+                          Australia
+                        </label>
+                        <label class="option-label">
+                          <input type="radio" name="q2" value="b" data-correct="true" />
+                          Chile
+                        </label>
+                        <label class="option-label">
+                          <input type="radio" name="q2" value="c" />
+                          Inglaterra
+                        </label>
+                      </div>
+                    </div>
+
+                    <div class="question">
+                      <div class="question-text">
+                        3. ¿Cómo se sienten los personajes al final del diálogo?
+                      </div>
+                      <div class="options">
+                        <label class="option-label">
+                          <input type="radio" name="q3" value="a" />
+                          Enojados
+                        </label>
+                        <label class="option-label">
+                          <input type="radio" name="q3" value="b" />
+                          Tristes
+                        </label>
+                        <label class="option-label">
+                          <input type="radio" name="q3" value="c" data-correct="true" />
+                          Contentos de practicar inglés
+                        </label>
+                      </div>
+                    </div>
+
+                    <div class="eval-footer">
+                      <button type="submit" class="btn-eval">
+                        Corregir evaluación
+                      </button>
+                      <div class="eval-result" id="eval-result"></div>
+                      <div class="tiny">
+                        Nota: en la versión completa, este puntaje se sumará al total
+                        del nivel A1 y desbloqueará los siguientes niveles según los
+                        criterios definidos por Home Class Academy.
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const loginView = document.getElementById("login-view");
+    const appView = document.getElementById("app-view");
+
+    const loginForm = document.getElementById("login-form");
+    const logoutBtn = document.getElementById("logout-btn");
+
+    const userNameEl = document.getElementById("user-name");
+    const userAvatarEl = document.getElementById("user-avatar");
+
+    const progressRing = document.getElementById("progress-ring");
+    const progressPercent = document.getElementById("progress-percent");
+    const progressSubtitle = document.getElementById("progress-subtitle");
+    const progressDetail = document.getElementById("progress-detail");
+
+    const badgeFirstEval = document.getElementById("badge-first-eval");
+    const badgeA1 = document.getElementById("badge-a1");
+
+    const evalForm = document.getElementById("eval-form");
+    const evalResult = document.getElementById("eval-result");
+
+    const transcriptionToggle = document.getElementById("transcription-toggle");
+    const transcriptionBox = document.getElementById("transcription-box");
+
+    const CIRCUMFERENCE = 301.59; // Aproximado para r=48
+
+    const state = {
+      completedEvaluations: 0,
+      totalEvaluations: 1,
+      score: 0,
+      minToPass: 70
+    };
+
+    function setProgress(percent) {
+      const clamped = Math.max(0, Math.min(100, percent));
+      const offset = CIRCUMFERENCE - (clamped / 100) * CIRCUMFERENCE;
+      progressRing.style.strokeDashoffset = offset.toString();
+      progressPercent.textContent = clamped.toFixed(0) + "%";
+
+      if (clamped === 100) {
+        progressDetail.textContent =
+          "¡Excelente! Completaste la evaluación de Listening A1 Unidad 1.";
+      } else if (clamped > 0) {
+        progressDetail.textContent =
+          "Sigue practicando. Cuando completes todas las evaluaciones de A1 se desbloquearán los siguientes niveles.";
+      } else {
+        progressDetail.textContent =
+          "Comienza completando la evaluación de Listening de la Unidad 1.";
+      }
+    }
+
+    function updateBadges() {
+      if (state.completedEvaluations > 0) {
+        badgeFirstEval.classList.remove("badge-muted");
+        badgeFirstEval.textContent = "🎉 Primera evaluación completada";
+      }
+      if (state.score >= state.minToPass) {
+        badgeA1.classList.remove("badge-muted");
+        badgeA1.textContent = "🏅 A1 Listening aprobado (demo)";
+      }
+    }
+
+    function updateProgressUI() {
+      const percent =
+        (state.completedEvaluations / state.totalEvaluations) * 100;
+      setProgress(percent);
+
+      progressSubtitle.textContent =
+        `${state.completedEvaluations} de ${state.totalEvaluations} evaluaciones completadas`;
+      updateBadges();
+    }
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("login-email").value.trim();
+      const nameFromEmail =
+        email && email.includes("@") ? email.split("@")[0] : "Estudiante";
+
+      const prettyName =
+        nameFromEmail.charAt(0).toUpperCase() + nameFromEmail.slice(1);
+
+      userNameEl.textContent = prettyName;
+      userAvatarEl.textContent = prettyName.charAt(0).toUpperCase();
+
+      loginView.style.display = "none";
+      appView.style.display = "block";
+
+      setProgress(0);
+    });
+
+    logoutBtn.addEventListener("click", () => {
+      appView.style.display = "none";
+      loginView.style.display = "block";
+      evalForm.reset();
+      evalResult.textContent = "";
+      evalResult.className = "eval-result";
+
+      state.completedEvaluations = 0;
+      state.score = 0;
+      updateProgressUI();
+    });
+
+    evalForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const questions = ["q1", "q2", "q3"];
+      let correct = 0;
+      let answeredAll = true;
+
+      questions.forEach((q) => {
+        const selected = evalForm.querySelector(`input[name="${q}"]:checked`);
+        if (!selected) {
+          answeredAll = false;
+          return;
+        }
+        if (selected.dataset.correct === "true") {
+          correct++;
+        }
+      });
+
+      if (!answeredAll) {
+        evalResult.textContent =
+          "Responde todas las preguntas antes de corregir.";
+        evalResult.className = "eval-result fail";
+        return;
+      }
+
+      const score = (correct / questions.length) * 100;
+      state.score = score;
+
+      if (score >= state.minToPass) {
+        state.completedEvaluations = 1;
+        evalResult.textContent =
+          `¡Muy bien! Obtuviste ${score.toFixed(0)}%. Evaluación aprobada.`;
+        evalResult.className = "eval-result success";
+      } else {
+        state.completedEvaluations = 0;
+        evalResult.textContent =
+          `Obtuviste ${score.toFixed(0)}%. Puedes volver a intentar la evaluación para mejorar tu resultado.`;
+        evalResult.className = "eval-result fail";
+      }
+
+      updateProgressUI();
+    });
+
+    transcriptionToggle.addEventListener("click", () => {
+      const isVisible = transcriptionBox.style.display === "block";
+      transcriptionBox.style.display = isVisible ? "none" : "block";
+    });
+
+    // Inicializar
+    setProgress(0);
+  </script>
+</body>
+</html>
